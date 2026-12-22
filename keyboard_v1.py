@@ -232,11 +232,11 @@ class UnsupportedCharacterError(ValueError):
 
 
 def release_keys(scan_codes):
-    import keyboard
+    import keyboard_v1
 
     for scan_code in scan_codes:
         try:
-            keyboard.release(scan_code)
+            keyboard_v1.release(scan_code)
         except Exception:
             pass
 
@@ -255,41 +255,41 @@ def release_modifiers():
 
 def press_scan_code(scan_code, shifted=False):
     """Нажимает одну физическую клавишу по scan code."""
-    import keyboard
+    import keyboard_v1
 
     if shifted:
-        keyboard.press(LEFT_SHIFT)
+        keyboard_v1.press(LEFT_SHIFT)
         time.sleep(KEY_EVENT_DELAY)
 
     try:
-        keyboard.press(scan_code)
+        keyboard_v1.press(scan_code)
         time.sleep(KEY_EVENT_DELAY)
 
-        keyboard.release(scan_code)
+        keyboard_v1.release(scan_code)
         time.sleep(KEY_EVENT_DELAY)
 
     finally:
         if shifted:
-            keyboard.release(LEFT_SHIFT)
+            keyboard_v1.release(LEFT_SHIFT)
             time.sleep(KEY_EVENT_DELAY)
 
 
 def press_hotkey(scan_codes):
     """Нажимает комбинацию физических клавиш."""
-    import keyboard
+    import keyboard_v1
 
     pressed_keys = []
 
     try:
         for scan_code in scan_codes:
-            keyboard.press(scan_code)
+            keyboard_v1.press(scan_code)
             pressed_keys.append(scan_code)
             time.sleep(KEY_EVENT_DELAY)
 
     finally:
         for scan_code in reversed(pressed_keys):
             try:
-                keyboard.release(scan_code)
+                keyboard_v1.release(scan_code)
             except Exception:
                 pass
 
@@ -314,7 +314,7 @@ def ensure_layout(target_layout):
 
 def prepare_keyboard():
     """Подготавливает удалённое окно к приёму клавиш."""
-    import keyboard
+    import keyboard_v1
 
     release_modifiers()
 
@@ -323,10 +323,10 @@ def prepare_keyboard():
     # Нейтральные события для захвата клавиатуры
     # удалённым окном.
     for _ in range(3):
-        keyboard.press(LEFT_SHIFT)
+        keyboard_v1.press(LEFT_SHIFT)
         time.sleep(KEY_EVENT_DELAY)
 
-        keyboard.release(LEFT_SHIFT)
+        keyboard_v1.release(LEFT_SHIFT)
         time.sleep(0.25)
 
     release_modifiers()

@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .vscode/
 input.txt
+.env
+.env.*
